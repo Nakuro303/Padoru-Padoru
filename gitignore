@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+.vscode/
+.idea/
+*.swp
+*~
+
+*.zip
+*.rar
+*.7z
+*.log
+*.tmp
+*.bak

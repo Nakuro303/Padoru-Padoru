@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Padoru Padoru!</title>
+    <link rel="icon" type="image/png" href="Picture/icon.png" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<div id="disco" aria-hidden="true"></div>
+    <header>
+      <div class="bar">
+        <div class="brand"><img class="padoru-logo" src="Picture/icon.png" alt="">
+          <i class="green">Padoru</i> <i class="red">Padoru</i>
+        </div>
+        <div class="right">
+          <nav>
+            <button data-tab="home" class="selected">Home</button
+            ><button data-tab="meme">Meme Generator</button
+            ><button data-tab="game">Games</button
+            ><button data-tab="card">Christmas Card</button
+            ><button data-tab="gacha">Gacha Wheel</button><button data-tab="music">Music</button><button data-tab="credit">Credit</button>
+          </nav>
+          <div class="icon-buttons">
+            <button id="btnMusic" title="Play song" aria-label="Play song">
+              <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" /></svg
+              ><svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+              </svg></button
+            ><button id="btnMute" title="Mute" aria-label="Mute">
+              <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9v6h4l5 5V4L8 9z" />
+                <path
+                  class="outline"
+                  d="M16 8c2 2 2 6 0 8M19 5c4 4 4 10 0 14"
+                /></svg
+              ><svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9v6h4l5 5V4L8 9z" />
+                <path class="outline" d="M16 9l6 6M22 9l-6 6" />
+              </svg></button
+            >
+          <button id="btnCursor" class="active" aria-pressed="true" title="Padoru cursor" aria-label="Padoru cursor"><img src="Picture/icon.png" alt=""></button><button id="btnReset" aria-label="Reset progress" title="Reset progress"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#af1e18" stroke-width="2.5" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 3v5h5"/></svg></button><button id="menu" aria-label="Menu" aria-expanded="false">☰</button></div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="panel" id="tab-home">
+        <section>
+          <button id="pop" aria-label="Tap Padoru">
+            <img id="mascot" class="dancing" alt="Padoru" />
+          </button>
+          <p class="hint">Tap Padoru!</p>
+          <p id="popScore"><b id="big-number">0</b></p>
+          <p id="rank"></p>
+          <button id="btnCrazy"><img class="crazy-icon" src="Picture/icon.png" alt="">Crazy Padoru Mode<img class="crazy-icon" src="Picture/icon.png" alt=""></button
+          >
+
+          <br />
+        </section>
+        <section>
+          <h2>Padoru Video</h2>
+          <div class="video-frame"><video id="video" src="Video/padoru.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Padoru video, tap to toggle sound"></video><span id="videoLabel">🔇 Tap for sound</span></div>
+        </section>
+        <section class="wide">
+          <h2>Padoru Fortune</h2>
+          <button id="gift" aria-label="Open a fortune gift">🎁</button>
+          <p id="fortune" aria-live="polite">
+            Tap the gift to reveal your fortune.
+          </p>
+        </section>
+        <section class="wide">
+          <h2>Christmas Countdown</h2>
+          <p id="countdown"></p>
+</section>
+<section class="wide"><h2>New Year Countdown</h2><p id="newYear" class="big-number"></p>
+        </section>
+      </div>
+      <div class="panel" id="tab-meme" hidden>
+        <section>
+          <div class="meme-maker">
+            <h2>Meme Maker</h2>
+            <div class="controls">
+              <label class="btn"
+                >Choose image<input
+                  type="file"
+                  id="file"
+                  accept="image/*"
+                  hidden
+              /></label>
+              <label class="row" for="topText">Top text</label
+              ><input
+                type="text"
+                id="topText"
+                value="PADORU PADORU"
+                placeholder="Top text"
+              />
+              <label class="row" for="bottomText">Bottom text</label
+              ><input
+                type="text"
+                id="bottomText"
+                value="DEADLINE IS HERE, I STILL DANCE"
+                placeholder="Bottom text"
+              />
+              <label class="row"
+                >Background color
+                <input type="color" id="color" value="#458026"
+              /></label>
+              <div class="row">Add emoji to sticker</div>
+              <div class="actions">
+                <button data-sticker="hat">Santa hat</button
+                ><button data-sticker="gift">Gift</button
+                ><button data-sticker="mini">Mini Padoru</button
+                ><button id="removeSticker">Remove sticker</button>
+              </div>
+              <p class="hint">Drag a sticker on the picture to move it.</p>
+              <div class="actions">
+                <button id="btnRandom">Random text</button>
+                <button id="btnDownload">Download meme<svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
+              </div>
+            </div>
+            <div><canvas id="canvas-wrap" width="600" height="600"></canvas></div>
+          </div>
+        </section>
+      </div>
+      <div class="panel" id="tab-game" hidden>
+        <section id="gameList">
+          <h2>Padoru Padoru Games</h2>
+          <div class="gallery"><div class="game-card"><img loading="lazy" decoding="async" src="Picture/preview/tetris.gif" alt="Padoru Tetris gameplay preview" width="180" height="240"><h3>Padoru Tetris</h3><button data-game="tetris" class="action-btn">▶ Play</button></div><div class="game-card"><img loading="lazy" decoding="async" src="Picture/preview/snake.gif" alt="Padoru Snake gameplay preview" width="180" height="240"><h3>Padoru Snake</h3><button data-game="snake" class="action-btn">▶ Play</button></div><div class="game-card"><img loading="lazy" decoding="async" src="Picture/preview/catcher.gif" alt="Padoru Gift Catch gameplay preview" width="180" height="240"><h3>Padoru Gift Catch</h3><button data-game="catcher" class="action-btn">▶ Play</button></div><div class="game-card"><img loading="lazy" decoding="async" src="Picture/preview/memory.gif" alt="Padoru Memory gameplay preview" width="180" height="240"><h3>Padoru Memory</h3><button data-game="memory" class="action-btn">▶ Play</button></div><div class="game-card"><img loading="lazy" decoding="async" src="Picture/preview/tictactoe.gif" alt="Padoru Tic-Tac-Toe gameplay preview" width="180" height="240"><h3>Padoru Tic-Tac-Toe</h3><button data-game="tictactoe" class="action-btn">▶ Play</button></div></div>
+          </section><div id="gameView" hidden><section class="game-bar"><button id="btnBack" class="action-btn">← Back</button><span><button id="btnPause" class="action-btn">❚❚ Pause</button><button id="btnRestart" class="action-btn">↻ Reset</button></span></section><section><div id="mode" hidden>
+            <button data-mode="ai" class="selected">vs AI</button
+            ><button data-mode="pvp">2 Players</button>
+          </div>
+          <div id="console" class="console">
+            <div class="screen-frame">
+              <p id="status"></p>
+              <div class="canvas-wrap"><canvas id="screen" width="360" height="480"></canvas><p id="combo" aria-live="polite"></p><div id="overlay" hidden><h3 id="overlayTitle"></h3><p id="overlayText"></p><button id="overlayButton" class="action-btn"></button></div></div>
+            </div>
+            <p class="console-brand">PADORU BOY</p>
+            <div class="console-controls">
+              <div id="dpad" hidden>
+                <button data-dir="up" aria-label="Up">▲</button
+                ><button data-dir="left" aria-label="Left">◀</button
+                ><button data-dir="right" aria-label="Right">▶</button
+                ><button data-dir="down" aria-label="Down">▼</button
+                ><button data-dir="up" class="action-key a">A</button
+                ><button data-dir="drop" class="action-key b">B</button>
+              </div>
+            </div>
+            <div class="console-bottom"><button id="select">SELECT</button><button id="btnStart">Restart</button></div>
+
+            
+          </div>
+        </section><section><h3>How to play</h3><p id="guide" class="hint"></p><p id="record"></p></section></div>
+      </div>
+      <div class="panel" id="tab-card" hidden>
+        <section>
+          <h2>Padoru Christmas Card</h2>
+          <label class="row" for="cardTo">To</label
+          ><input
+            type="text"
+            id="cardTo"
+            maxlength="30"
+            placeholder="Friend's name"
+          />
+          <label class="row" for="cardMessage">Message</label
+          ><input
+            type="text"
+            id="cardMessage"
+            maxlength="90"
+            value="Merry Christmas! May your day be full of padoru."
+          />
+          <label class="row" for="cardFrom">From</label
+          ><input
+            type="text"
+            id="cardFrom"
+            maxlength="30"
+            placeholder="Your name"
+          />
+          <canvas
+            id="card"
+            width="600"
+            height="750"
+            style="max-width: 360px; margin: 14px 0"
+          ></canvas>
+          <div>
+            <button id="downloadCard" class="selected">Download card<svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
+          </div>
+        </section>
+      </div>
+      <div class="panel" id="tab-music" hidden><section><h2>Music Player</h2>
+<div id="vinyl"><img src="Picture/icon.png" alt="Padoru"></div>
+<p class="np-label">Now playing</p><p id="npTitle"></p><p id="npArtist"></p>
+<div class="timeline"><span id="mpCurrent">0:00</span><input id="mpSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Song position"><span id="mpTotal">0:00</span></div>
+<div class="player-controls"><button id="mpShuffle" class="enabled" aria-label="Shuffle" aria-pressed="true"><svg class="player-icon player-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M3 18h3c2 0 3.400-1.800 4.700-4M13.300 10c1.300-2.200 2.700-4 4.700-4h3M18 3l3 3-3 3M18 15l3 3-3 3"/></svg></button><button id="mpPrev" aria-label="Previous"><svg class="player-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5a1 1 0 0 1 2 0v5.500l9.400-6.100c.700-.400 1.600.100 1.600.900v13.400c0 .800-.900 1.300-1.600.900L8 13.500V19a1 1 0 0 1-2 0z"/></svg></button><button id="mpPlay" aria-label="Play or pause"><svg class="player-icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200c0-.900 1-1.500 1.800-1l10 6.800c.700.500.700 1.500 0 2l-10 6.800c-.800.500-1.800-.1-1.800-1z"/></svg><svg class="player-icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.500"/><rect x="14" y="4" width="4" height="16" rx="1.500"/></svg></button><button id="mpNext" aria-label="Next"><svg class="player-icon flipped" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5a1 1 0 0 1 2 0v5.500l9.400-6.100c.700-.400 1.600.100 1.600.900v13.400c0 .800-.900 1.300-1.600.900L8 13.500V19a1 1 0 0 1-2 0z"/></svg></button><button id="mpRepeat" class="enabled" aria-label="Repeat all"><svg class="player-icon player-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3M4 11V10a4 4 0 0 1 4-4h12M7 21l-3-3 3-3M20 13v1a4 4 0 0 1-4 4H4"/></svg><b></b></button></div>
+<div id="trackList"></div></section></div>
+<div class="panel" id="tab-credit" hidden><section><h2>Credit</h2><h3>Music</h3><ul class="credit"><li><span>StarlingEDM - Padoru Padoru (Azure Project Remix)</span><a href="https://youtu.be/GBxGAuXLwr8?si=m8ke5Cz8WGb_j76m" target="_blank" rel="noopener noreferrer">https://youtu.be/GBxGAuXLwr8?si=m8ke5Cz8WGb_j76m</a></li><li><span>StarlingEDM - Padoru Padoru (Nyanko Remix)</span><a href="https://youtu.be/ucvdwcQ3D_Y?si=qd5ucKv0fjVwlIPo" target="_blank" rel="noopener noreferrer">https://youtu.be/ucvdwcQ3D_Y?si=qd5ucKv0fjVwlIPo</a></li><li><span>Kizu - Padoru Padoru (Kizu Remix)</span><a href="https://youtu.be/Be1ozTLwZwU?si=6_rfhScRhCK8o7TI" target="_blank" rel="noopener noreferrer">https://youtu.be/Be1ozTLwZwU?si=6_rfhScRhCK8o7TI</a></li><li><span>StarlingEDM - Padoru Padoru (Starling 2021 Remix)</span><a href="https://youtu.be/kIWKCj8mbTM?si=_lRL8dpp4R73xJHN" target="_blank" rel="noopener noreferrer">https://youtu.be/kIWKCj8mbTM?si=_lRL8dpp4R73xJHN</a></li><li><span>StarlingEDM - Padoru Padoru (Starling Remix)</span><a href="https://youtu.be/IvfU2QYNHYo?si=7ee3hx_0OIMHoHvA" target="_blank" rel="noopener noreferrer">https://youtu.be/IvfU2QYNHYo?si=7ee3hx_0OIMHoHvA</a></li><li><span>IMOJIST - PADORU PADORU - Hardstyle Remix</span><a href="https://youtu.be/v_VWc-il7n8?si=kF49dNvgEZBfMVUh" target="_blank" rel="noopener noreferrer">https://youtu.be/v_VWc-il7n8?si=kF49dNvgEZBfMVUh</a></li><li><span>Kenji ART - PADORU PADORU - KenZ Remix</span><a href="https://youtu.be/JpebHOg6RHA?si=C2e7XdR5KjFGxbaS" target="_blank" rel="noopener noreferrer">https://youtu.be/JpebHOg6RHA?si=C2e7XdR5KjFGxbaS</a></li><li><span>Sirius 🌟 - Padoru Padoru (Sirius Remix)</span><a href="https://youtu.be/izpsZUFoUh4?si=uExat0QcXV5X1v50" target="_blank" rel="noopener noreferrer">https://youtu.be/izpsZUFoUh4?si=uExat0QcXV5X1v50</a></li></ul><h3>Padoru art</h3><ul class="credit"><li><span>shadow578 - Project Padoru</span><a href="https://github.com/shadow578/Project-Padoru" target="_blank" rel="noopener noreferrer">https://github.com/shadow578/Project-Padoru</a></li><li><span>Padoru Padoru Botan (via Pinterest)</span><a href="https://ru.pinterest.com/pin/779193173040190600/" target="_blank" rel="noopener noreferrer">https://ru.pinterest.com/pin/779193173040190600/</a></li></ul></section></div>
+<div class="panel" id="tab-gacha" hidden>
+        <section>
+          <h2>Gacha Wheel</h2>
+          <div class="pointer">▼</div>
+          <canvas
+            id="wheel"
+            width="480"
+            height="480"
+            style="max-width:min(100%,360px);height:auto"
+          ></canvas>
+          <div><button id="btnSpin" class="selected">Spin the wheel</button></div>
+          <p id="wheelResult" class="result" aria-live="polite">
+            Spin to get your first character.
+          </p>
+          <p id="pity" class="hint"></p>
+          <div id="odds"></div>
+          <h2>Collection <span id="ownedCount"></span></h2>
+          <div class="grid" id="collection"></div>
+        </section>
+      </div>
+      
+    </main>
+    <footer>Padoru Padoru • 2026</footer>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div id="window-frame" aria-hidden="true"></div>
+    
+    
+  <div id="confirmReset" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div><h2 id="confirmTitle">Reset all progress?</h2><p>Your clicks, title, and gacha collection will be erased. This cannot be undone.</p><button id="btnCancel">Cancel</button><button id="btnConfirm">Yes, reset</button></div></div>
+<div id="newYearPopup" hidden role="dialog" aria-modal="true" aria-labelledby="nyTitle"><div><h2 id="nyTitle">Happy New Year!</h2><p id="nyEmoji" aria-hidden="true"></p><p id="nyMessage"></p><button id="nyClose" class="action-btn">🎉 Happy New Year!</button></div></div>
+<script src="js/mascot.js"></script>
+<script src="js/app.js"></script>
+<script src="js/features.js"></script>
+</body>
+</html>
